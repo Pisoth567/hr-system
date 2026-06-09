@@ -137,23 +137,26 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
+type TimeRange = "90d" | "30d" | "7d";
+
 export function ChartAreaInteractive() {
   const isMobile = useIsMobile();
-  const [timeRange, setTimeRange] = React.useState("90d");
+  const [timeRange, setTimeRange] = React.useState<TimeRange>();
+  const selectedTimeRange = timeRange ?? (isMobile ? "7d" : "90d");
 
-  React.useEffect(() => {
-    if (isMobile) {
-      setTimeRange("7d");
+  const handleTimeRangeChange = React.useCallback((value: string) => {
+    if (value === "90d" || value === "30d" || value === "7d") {
+      setTimeRange(value);
     }
-  }, [isMobile]);
+  }, []);
 
   const filteredData = chartData.filter((item) => {
     const date = new Date(item.date);
     const referenceDate = new Date("2024-06-30");
     let daysToSubtract = 90;
-    if (timeRange === "30d") {
+    if (selectedTimeRange === "30d") {
       daysToSubtract = 30;
-    } else if (timeRange === "7d") {
+    } else if (selectedTimeRange === "7d") {
       daysToSubtract = 7;
     }
     const startDate = new Date(referenceDate);
@@ -174,8 +177,8 @@ export function ChartAreaInteractive() {
         <CardAction>
           <ToggleGroup
             type="single"
-            value={timeRange}
-            onValueChange={setTimeRange}
+            value={selectedTimeRange}
+            onValueChange={handleTimeRangeChange}
             variant="outline"
             className="hidden *:data-[slot=toggle-group-item]:px-4! @[767px]/card:flex"
           >
@@ -183,7 +186,7 @@ export function ChartAreaInteractive() {
             <ToggleGroupItem value="30d">Last 30 days</ToggleGroupItem>
             <ToggleGroupItem value="7d">Last 7 days</ToggleGroupItem>
           </ToggleGroup>
-          <Select value={timeRange} onValueChange={setTimeRange}>
+          <Select value={selectedTimeRange} onValueChange={handleTimeRangeChange}>
             <SelectTrigger
               className="flex w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
               size="sm"

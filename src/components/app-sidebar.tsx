@@ -2,9 +2,7 @@
 
 import * as React from "react";
 
-import { NavDocuments } from "@/src/components/nav-documents";
 import { NavMain } from "@/src/components/nav-main";
-import { NavSecondary } from "@/src/components/nav-secondary";
 import { NavUser } from "@/src/components/nav-user";
 import {
   Sidebar,
@@ -16,20 +14,13 @@ import {
   SidebarMenuItem,
 } from "@/src/components/ui/sidebar";
 import {
-  LayoutDashboardIcon,
-  ListIcon,
+  BanknoteIcon,
+  CalendarCheckIcon,
   ChartBarIcon,
-  FolderIcon,
+  ClipboardListIcon,
+  LayoutDashboardIcon,
+  UserPlusIcon,
   UsersIcon,
-  CameraIcon,
-  FileTextIcon,
-  Settings2Icon,
-  CircleHelpIcon,
-  SearchIcon,
-  DatabaseIcon,
-  FileChartColumnIcon,
-  FileIcon,
-  CommandIcon,
 } from "lucide-react";
 
 const data = {
@@ -41,110 +32,38 @@ const data = {
   navMain: [
     {
       title: "Dashboard",
-      url: "#",
+      url: "/dashboard",
       icon: <LayoutDashboardIcon />,
     },
     {
-      title: "Lifecycle",
-      url: "#",
-      icon: <ListIcon />,
-    },
-    {
-      title: "Analytics",
-      url: "#",
-      icon: <ChartBarIcon />,
-    },
-    {
-      title: "Projects",
-      url: "#",
-      icon: <FolderIcon />,
-    },
-    {
-      title: "Team",
-      url: "#",
+      title: "Employees",
+      url: "/dashboard/employees",
       icon: <UsersIcon />,
     },
-  ],
-  navClouds: [
     {
-      title: "Capture",
-      icon: <CameraIcon />,
-      isActive: true,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
+      title: "Recruitment",
+      url: "#recruitment",
+      icon: <UserPlusIcon />,
     },
     {
-      title: "Proposal",
-      icon: <FileTextIcon />,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
+      title: "Leave Requests",
+      url: "#leave-requests",
+      icon: <CalendarCheckIcon />,
     },
     {
-      title: "Prompts",
-      icon: <FileTextIcon />,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-  ],
-  navSecondary: [
-    {
-      title: "Settings",
-      url: "#",
-      icon: <Settings2Icon />,
+      title: "Payroll",
+      url: "#payroll",
+      icon: <BanknoteIcon />,
     },
     {
-      title: "Get Help",
-      url: "#",
-      icon: <CircleHelpIcon />,
+      title: "Performance",
+      url: "#performance",
+      icon: <ClipboardListIcon />,
     },
     {
-      title: "Search",
-      url: "#",
-      icon: <SearchIcon />,
-    },
-  ],
-  documents: [
-    {
-      name: "Data Library",
-      url: "#",
-      icon: <DatabaseIcon />,
-    },
-    {
-      name: "Reports",
-      url: "#",
-      icon: <FileChartColumnIcon />,
-    },
-    {
-      name: "Word Assistant",
-      url: "#",
-      icon: <FileIcon />,
+      title: "Reports",
+      url: "#reports",
+      icon: <ChartBarIcon />,
     },
   ],
 };
@@ -159,9 +78,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               asChild
               className="data-[slot=sidebar-menu-button]:p-1.5!"
             >
-              <a href="#">
-                <CommandIcon className="size-5!" />
-                <span className="text-base font-semibold">Acme Inc.</span>
+              <a href="#" className="gap-2.5">
+                <span className="flex min-w-0 flex-col leading-none">
+                  <span className="text-[1.25rem] font-bold tracking-wide text-sidebar-foreground">
+                    HR Services
+                  </span>
+                  <span className="mt-0.5 text-[0.65rem] font-medium uppercase tracking-[0.18em] text-sidebar-foreground/55">
+                    People Ops
+                  </span>
+                </span>
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -169,8 +94,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        <NavDocuments items={data.documents} />
-        <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />
